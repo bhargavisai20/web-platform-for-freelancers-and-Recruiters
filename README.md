@@ -73,7 +73,7 @@ freelance_platform/
 
 ⚙️ Setup Instructions
 1️⃣ Clone Repository
-git clone https://github.com/your-username/freelance-platform.git
+git clone https://github.com/bhargavisai20/web-platform-for-freelancers-and-Recruiters.git
 cd freelance-platform
 
 2️⃣ Install Dependencies
