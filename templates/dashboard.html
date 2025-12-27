@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Animated background -->
+<div class="bg-blobs">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<h2 style="text-align:center;">Dashboard</h2>
+
+<div class="container">
+
+  <!-- ================= FREELANCER DASHBOARD ================= -->
+  {% if role == 'freelancer' %}
+  <div class="card">
+    <h3>Browse Jobs</h3>
+    <p>View available freelance projects and apply.</p>
+    <a class="apply-btn" href="/jobs">View Jobs</a>
+  </div>
+
+  <div class="card">
+    <h3>My Applications</h3>
+    <p>Track application status and chat with recruiters.</p>
+    <p><b>Status:</b> Pending / Accepted / Rejected</p>
+    <a class="apply-btn" href="/my-applications">View My Applications</a>
+  </div>
+  {% endif %}
+
+  <!-- ================= RECRUITER DASHBOARD ================= -->
+  {% if role == 'recruiter' %}
+  <div class="card">
+    <h3>Post a Job</h3>
+    <p>Create new freelance opportunities.</p>
+    <a class="apply-btn" href="/post-job">Post Job</a>
+  </div>
+
+  <div class="card">
+    <h3>View Applications</h3>
+    <p>Review freelancer applications and communicate.</p>
+    <a class="apply-btn" href="/recruiter-applications">View Applications</a>
+  </div>
+  {% endif %}
+
+</div>
+
+<p style="text-align:center; margin-top:30px;">
+  <a href="/logout">Logout</a>
+</p>
+
+</body>
+</html>

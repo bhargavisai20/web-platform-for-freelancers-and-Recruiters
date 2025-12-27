@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Chat</h2>
+
+<div class="chat-box">
+  {% for msg, name in chats %}
+    <p><b>{{ name }}:</b> {{ msg }}</p>
+  {% endfor %}
+</div>
+
+<form method="POST">
+  <input type="text" name="message" placeholder="Type message..." required>
+  <button type="submit">Send</button>
+</form>
+
+<br>
+<a href="/dashboard">⬅ Back to Dashboard</a>
+
+</body>
+</html>

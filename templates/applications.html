@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>applications</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="bg-blobs">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<h2 style="text-align:center;">My Applications</h2>
+
+<div class="container">
+
+  {% if applications|length == 0 %}
+    <p style="text-align:center;">You have not applied to any jobs yet.</p>
+  {% endif %}
+
+  {% for app in applications %}
+  <div class="card">
+    <h3>{{ app[1] }}</h3>
+    <p><b>Status:</b> {{ app[2] }}</p>
+
+    <div style="margin-top:10px;">
+      <a class="apply-btn" href="/chat/{{ app[0] }}">Chat</a>
+    </div>
+  </div>
+  {% endfor %}
+
+</div>
+
+<p style="text-align:center; margin-top:30px;">
+  <a href="/dashboard">⬅ Back to Dashboard</a>
+</p>
+
+</body>
+</html>

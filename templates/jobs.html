@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Jobs</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+{% if request.args.get('applied') == 'already' %}
+  <p style="color:red; text-align:center; font-weight:bold;">
+    You have already applied for this job
+  </p>
+{% endif %}
+
+<div class="bg-blobs">
+  <span></span><span></span><span></span><span></span>
+</div>
+<h2>Available Jobs</h2>
+
+<div class="container">
+  {% for job in jobs %}
+  <div class="card" data-aos="fade-up">
+    <h3>{{ job[1] }}</h3>
+    <p><b>Skills:</b> {{ job[2] }}</p>
+    <p><b>Pay:</b> ₹{{ job[3] }}/hr</p>
+    <a class="apply-btn" href="/apply/{{ job[0] }}">Apply</a>
+
+  </div>
+  {% endfor %}
+</div>
+
+<div id="status" style="text-align:center;font-weight:bold;"></div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+  AOS.init({ duration: 900, once: true });
+
+  const socket = io();
+  socket.on('status_update', function(data){
+    document.getElementById("status").innerText =
+      "Application " + data.status;
+  });
+</script>
+
+</body>
+</html>
