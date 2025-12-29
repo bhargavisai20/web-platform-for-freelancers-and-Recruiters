@@ -90,10 +90,4 @@ http://127.0.0.1:5000
 
 📄 requirements.txt
 flask
-🌐 Deployment
 
-This application can be deployed on Render, Railway, or any cloud platform that supports Python Flask applications.
-
-🌐 Deployment
-
-This application can be deployed on Render, Railway, or any cloud platform that supports Python Flask applications.
