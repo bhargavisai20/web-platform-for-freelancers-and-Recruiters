@@ -48,8 +48,6 @@ Database: SQLite
 
 Real-Time Messaging: Flask-SocketIO
 
-Deployment Ready: Render / Cloud platforms
-
 📁 Project Structure
 freelance_platform/
 │
